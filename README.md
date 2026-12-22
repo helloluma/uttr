@@ -30,7 +30,9 @@ There are good dictation apps you pay for every month. I wanted one built the wa
 
 ## Install
 
-There is no download yet, so you build it. The first build takes a few minutes.
+On a Mac with Apple silicon (M1 or later, macOS 12.3 or later): download **[uttr for Mac](https://github.com/helloluma/uttr/releases/latest/download/uttr-mac.zip)**, open the zip and drag uttr into your Applications folder. It is signed and notarized by Apple, so it opens with a double-click.
+
+There is no Windows download yet, so there you build it. The first build takes a few minutes. The Mac steps are here too if you would rather build it yourself.
 
 On a Mac:
 
