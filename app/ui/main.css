@@ -1,0 +1,225 @@
+/* The window: setup, the totals, the history and the settings. */
+@import './tokens.css';
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 0.875rem/1.45 var(--font);
+  font-optical-sizing: auto;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  overflow: hidden;
+}
+
+h1, h2, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+.app { height: 100%; display: grid; grid-template-rows: auto 1fr; }
+
+/* The top bar: where you are, where you can go, and whether uttr is ready. */
+.bar {
+  height: 3.25rem;
+  padding: 0 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+/* On a Mac the window's own buttons sit in the bar's left corner. */
+.app[data-mac="true"] .bar { padding-left: 5.25rem; }
+
+.wordmark { font-weight: 800; font-size: 1.125rem; letter-spacing: -0.035em; }
+
+.status {
+  justify-self: end;
+  font-size: 0.75rem;
+  letter-spacing: 0.005em;
+  color: var(--text-quiet);
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+  white-space: nowrap;
+}
+.status::before { content: ""; width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: var(--warm); }
+.status[data-ready="true"]::before { background: var(--good); }
+
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 5.75rem);
+  padding: 0.1875rem;
+  border-radius: 0.6875rem;
+  background: var(--surface-2);
+}
+.tabs .thumb {
+  position: absolute;
+  top: 0.1875rem;
+  bottom: 0.1875rem;
+  left: 0.1875rem;
+  width: 5.75rem;
+  border-radius: 0.5rem;
+  background: var(--surface);
+  box-shadow: var(--lift);
+  transform: translateX(calc(var(--at) * 100%));
+  transition: transform 200ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.tabs button {
+  position: relative;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  font: 500 0.8125rem/1 var(--font);
+  color: var(--text-quiet);
+  cursor: pointer;
+  transition: color 140ms ease-out, transform 120ms ease-out;
+}
+.tabs button[aria-selected="true"] { color: var(--text); font-weight: 600; }
+.tabs button:active { transform: scale(0.97); }
+
+main { overflow-y: auto; overscroll-behavior: contain; }
+.page { max-width: 46rem; margin: 0 auto; padding: 0.75rem 1.5rem 2rem; display: grid; gap: 0.875rem; }
+
+.card { background: var(--surface); border-radius: 1rem; box-shadow: var(--lift); padding: 1.25rem 1.375rem; }
+/* A card with one thing to press: the words, and the button beside them. */
+.card.beside { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.card.beside button { flex: none; }
+.card h2, .title { font-size: 0.9375rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.008em; }
+.label { font-size: 0.75rem; font-weight: 500; line-height: 1.3; letter-spacing: 0.01em; color: var(--text-quiet); }
+.note { font-size: 0.8125rem; line-height: 1.45; color: var(--text-quiet); }
+.heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; }
+.empty { padding: 1.25rem 0 0.75rem; color: var(--text-quiet); }
+
+/* The one big number, beside the week: a bar a day, filled where something was dictated. */
+.hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.5rem; padding: 1.5rem 1.5rem 1.5rem 1.625rem; }
+.hero .label { font-size: 0.8125rem; }
+.big { margin: 0.25rem 0 0.5rem; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; color: var(--text-quiet); }
+.big span { font-size: 4rem; font-weight: 750; line-height: 1; letter-spacing: -0.045em; color: var(--text); font-variant-numeric: tabular-nums; }
+.week { display: flex; align-items: center; gap: 1rem; }
+.bars { flex: none; display: flex; gap: 0.5rem; }
+.bars span { width: 0.5rem; height: 4.5rem; border-radius: 0.25rem; background: var(--surface-2); }
+.bars span[data-on="true"] { background: var(--text); }
+.week figcaption { max-width: 10.5rem; display: grid; gap: 0.1875rem; }
+.week strong { font-size: 0.9375rem; font-weight: 650; letter-spacing: -0.008em; }
+.week figcaption span { font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.005em; color: var(--text-quiet); }
+
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.875rem; }
+.tile { padding: 1rem 1.125rem; }
+.tile .value { font-size: 1.625rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+
+.apps { display: grid; gap: 0.625rem; margin-top: 0.875rem; }
+.apps li { display: grid; grid-template-columns: 8rem 1fr 4.5rem; align-items: center; gap: 0.875rem; font-size: 0.8125rem; }
+.apps .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.apps .track { height: 0.5rem; border-radius: 0.25rem; background: var(--surface-2); overflow: hidden; }
+.apps .fill { display: block; height: 100%; border-radius: 0.25rem; background: var(--accent); }
+.apps .n { text-align: right; color: var(--text-quiet); font-variant-numeric: tabular-nums; }
+
+.day + .day { margin-top: 1rem; }
+.day h2 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.01em; color: var(--text-quiet); padding: 0.375rem 0.625rem; }
+.rows { margin: 0 -0.625rem; display: grid; gap: 0.125rem; }
+.rows button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 4.25rem 1fr auto;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5625rem 0.625rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, transform 120ms ease-out;
+}
+.rows button:hover { background: var(--surface-2); }
+.rows button:active { transform: scale(0.97); }
+.rows time { font-size: 0.75rem; color: var(--text-quiet); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rows .said { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.rows .from { font-size: 0.75rem; color: var(--text-quiet); white-space: nowrap; }
+.rows .from[data-copied="true"] { color: var(--good); font-weight: 600; }
+
+/* Setup and settings: a row per thing, its state or its one button at the end. */
+.setup h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+.setup .lead { margin-top: 0.25rem; color: var(--text-quiet); }
+.steps { display: grid; gap: 0.875rem; margin-top: 1rem; }
+.steps li, .steps .row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.75rem; }
+.steps .name { display: block; font-weight: 600; font-size: 0.875rem; }
+.steps .state { font-size: 0.8125rem; font-weight: 600; color: var(--good); }
+.mark circle { fill: var(--surface-2); }
+.mark path { stroke: var(--on-accent); }
+[data-done="true"] > .mark circle { fill: var(--good); }
+
+.key .field { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; margin: 0.75rem 0 0 2rem; }
+.said-wrong, .hearing { margin-top: 0.625rem; font-size: 0.8125rem; }
+.said-wrong { color: var(--warm); }
+.key .said-wrong { margin: 0.375rem 0 0 2rem; }
+.said-wrong:empty, .hearing:empty { margin: 0; }
+
+/* Filled, not stroked. The fill is what makes it read as a field. */
+input {
+  height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.5625rem;
+  background: var(--surface-2);
+  color: var(--text);
+  font: 400 0.875rem/1 var(--font);
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: text;
+}
+input::placeholder { color: var(--text-quiet); }
+
+button { font-family: var(--font); }
+.primary, .tinted, .quiet, .choices button {
+  height: 2.25rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 0.5625rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out, opacity 120ms ease-out;
+}
+.primary { background: var(--accent); color: var(--on-accent); }
+.primary:disabled { opacity: 0.45; cursor: default; }
+.tinted { background: var(--tint); color: var(--accent); }
+.quiet { height: 1.75rem; padding: 0 0.625rem; background: none; color: var(--accent); }
+.quiet:hover { background: var(--tint); }
+.primary:not(:disabled):active, .tinted:active, .quiet:active, .choices button:active { transform: scale(0.97); }
+
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.875rem; }
+.choices button { background: var(--surface-2); color: var(--text); font-weight: 500; }
+.choices button[aria-checked="true"] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+/* Custom, while it waits for the key: tinted, so it reads as busy and not as chosen. */
+.choices button[data-listening="true"] { background: var(--tint); color: var(--accent); }
+
+.about { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.75rem; font-size: 0.75rem; letter-spacing: 0.005em; color: var(--text-quiet); padding-top: 0.5rem; }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+@media (max-width: 46rem) {
+  .hero { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* More contrast asked for: the field and the empty days get an edge to stand on. */
+@media (prefers-contrast: more) {
+  input, .bars span { box-shadow: inset 0 0 0 1px var(--edge); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs .thumb { transition: none; }
+  .tabs button:active, .rows button:active, .primary:not(:disabled):active, .tinted:active, .quiet:active, .choices button:active { transform: none; }
+}

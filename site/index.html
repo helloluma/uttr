@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>uttr. Speak more. Type less.</title>
+  <meta name="description" content="Open-source dictation for Mac and Windows.">
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="site.css">
+  <script>
+    // The welcome plays on a fresh load: not for reduced motion, not on the way back.
+    // The timer shows the page anyway if the script below never arrives.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && (performance.getEntriesByType('navigation')[0] || {}).type !== 'back_forward') {
+      document.documentElement.dataset.intro = 'in';
+      window.introTimer = setTimeout(function () { delete document.documentElement.dataset.intro; }, 5000);
+    }
+  </script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <!-- The welcome: the name rises, its period opens into the pill and listens, then it all goes up to the corner. -->
+  <div class="intro" aria-hidden="true">
+    <span class="big"><span class="l" style="--j:0">u</span><span class="l" style="--j:1">t</span><span class="l" style="--j:2">t</span><span class="l" style="--j:3">r</span><span class="l dot" style="--j:4"><span class="seat"><span class="live"><i></i><i></i><i></i><i></i><i></i></span></span>.</span></span>
+  </div>
+
+  <header class="top">
+    <a class="wordmark" href="./">uttr.</a>
+  </header>
+
+  <main class="hero">
+    <!-- What you say comes in from the left; what gets typed leaves on the right. -->
+    <svg class="flow" aria-hidden="true" focusable="false">
+      <path id="flow-in"></path>
+      <path id="flow-out" class="ribbon"></path>
+      <text class="said"><textPath href="#flow-in"></textPath></text>
+      <text class="typed" dy="0.34em"><textPath href="#flow-out"></textPath></text>
+      <text class="said rule"></text>
+      <text class="typed rule"></text>
+    </svg>
+
+    <h1>Speak more.<br>Type less.</h1>
+    <p class="lede">Open-source dictation for Mac and Windows.</p>
+    <p class="actions">
+      <a class="button solid" href="https://github.com/helloluma/uttr#install"><span class="swap"><span>Download</span><span aria-hidden="true">Free, MIT-licensed</span></span></a>
+      <a class="button tinted" href="https://github.com/helloluma/uttr"><span class="swap"><span>View the source</span><span aria-hidden="true">On GitHub</span></span></a>
+    </p>
+
+    <div class="stage">
+      <p class="hidden">Hold fn and talk. Let go, and your words are typed where your cursor is.</p>
+      <div class="pill" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <p class="cost">uttr. is free and MIT-licensed. Use your own AssemblyAI key. Transcription may cost money after your trial credits run out.</p>
+  </main>
+</body>
+</html>

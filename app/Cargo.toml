@@ -1,0 +1,32 @@
+[package]
+name = "uttr"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Hold a key, talk, let go. uttr types what you said."
+repository = "https://github.com/helloluma/uttr"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+uttr-core = { path = "../core" }
+arboard = "3.7"
+cpal = "0.18"
+handy-keys = "0.3"
+serde_json = "1"
+tauri = { version = "2", features = ["tray-icon", "image-png", "macos-private-api"] }
+# Only for today's date where the user is; already in the build through the window library.
+time = { version = "0.3", features = ["local-offset"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-foundation = "0.10"
+core-graphics = "0.25"
+# Already in the build through the window library: the app in front and the microphone's permission.
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["NSWorkspace", "NSRunningApplication"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["NSString"] }
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+enigo = "0.6"

@@ -1,0 +1,52 @@
+/* uttr's colors, shared by the pill and the window. Hex on purpose: the page is drawn by the
+   system's own web view, and older ones do not know the newer color functions. */
+:root {
+  color-scheme: light dark;
+
+  /* Black and white. Light: an off-white ground, white cards, carbon ink. */
+  --bg: #F5F5F7;
+  --surface: #FFFFFF;
+  --surface-2: #E8E8EC;
+  --text: #101010;
+  --text-quiet: #636366;
+  --accent: #101010;
+  --on-accent: #FFFFFF;
+  --tint: rgba(16, 16, 16, 0.08);
+  --edge: rgba(16, 16, 16, 0.14);
+  /* State colors, not brand colors: on, and not ready. */
+  --good: #177238;
+  --warm: #8F5A00;
+  --focus: #101010;
+  --lift: 0 1px 2px rgba(16, 16, 16, 0.06), 0 8px 24px rgba(16, 16, 16, 0.08);
+  --lift-high: 0 1px 2px rgba(16, 16, 16, 0.12), 0 10px 28px rgba(16, 16, 16, 0.2);
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Dark: a near-black ground, cards a step lighter, off-white ink. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181817;
+    --surface: #1F1E1D;
+    --surface-2: #2B2A28;
+    --text: #F5F5F7;
+    --text-quiet: #A1A1A3;
+    --accent: #F5F5F7;
+    --on-accent: #101010;
+    --tint: rgba(245, 245, 247, 0.12);
+    --edge: rgba(245, 245, 247, 0.16);
+    --good: #6FCF8E;
+    --warm: #E5A84B;
+    --focus: #F5F5F7;
+    --lift: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.28);
+    --lift-high: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.42);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root { --tint: var(--surface-2); }
+}
+
+@media (prefers-contrast: more) {
+  :root { --text-quiet: var(--text); --edge: var(--text); }
+}

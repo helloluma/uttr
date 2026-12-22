@@ -1,0 +1,11 @@
+target/
+node_modules/
+dist/
+RECAP.md
+CLAUDE.md
+.claude/
+keys*
+*.wav
+.DS_Store
+try-it.command
+gen/

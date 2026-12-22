@@ -1,0 +1,19 @@
+[package]
+name = "uttr-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "The parts of uttr with no window: speech to text and audio."
+
+[dependencies]
+audioadapter-buffers = "5.1"
+futures-util = "0.3"
+# native-tls uses the system's own TLS on Windows and Mac, so a build needs no C toolchain.
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "json"] }
+rubato = "5"
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+tokio-tungstenite = { version = "0.30", features = ["native-tls"] }
+
+[dev-dependencies]
+hound = "3.5"

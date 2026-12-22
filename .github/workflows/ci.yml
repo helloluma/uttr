@@ -1,0 +1,24 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The app embeds the pill's page, so that is built first.
+      - run: npm ci && npm run build
+        working-directory: app
+      - run: cargo test --workspace
+      # The build the README gives, without the packaging step.
+      - run: npm run tauri build -- --no-bundle
+        working-directory: app
