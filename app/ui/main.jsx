@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import './main.css';
+import logo from '../icons/128x128.png';
 
 const inApp = '__TAURI_INTERNALS__' in window;
 // Outside the app (a browser tab on the dev server) the page runs on made-up numbers, to judge the look.
@@ -113,9 +114,9 @@ function App() {
   if (!info) return null;
   const hold = info.holdLabel || 'the key';
   return (
-    <div className="app" data-mac={info.mac}>
+    <div className="app">
       <header className="bar" data-tauri-drag-region>
-        <div className="wordmark" data-tauri-drag-region>uttr.</div>
+        <div className="wordmark" data-tauri-drag-region><img src={logo} alt="" />uttr</div>
         <nav className="tabs" role="tablist" aria-label="Sections" style={{ '--at': TABS.findIndex(([id]) => id === tab) }}>
           <span className="thumb" aria-hidden="true" />
           {TABS.map(([id, label]) => (
@@ -123,7 +124,7 @@ function App() {
           ))}
         </nav>
         <p className="status" data-ready={ready} data-tauri-drag-region>
-          {ready ? `Ready. Hold ${hold} and talk.` : 'Finish setting up to begin.'}
+          <span data-tauri-drag-region>{ready ? `Ready. Hold ${hold} and talk.` : 'Finish setting up to begin.'}</span>
         </p>
       </header>
       <main>
@@ -306,7 +307,7 @@ function Settings({ info, refresh }) {
       )}
 
       <footer className="about">
-        <p>uttr. {info.version}. Free and open source, under the MIT license.</p>
+        <p>uttr {info.version}. Free and open source, under the MIT license.</p>
       </footer>
     </div>
   );

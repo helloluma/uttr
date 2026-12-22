@@ -1,6 +1,6 @@
 <img src="app/icons/128x128@2x.png" width="88" alt="The uttr icon: seven white bars on a black tile">
 
-# uttr.
+# uttr
 
 Hold a key, talk, let go. uttr types what you said. Free.
 
